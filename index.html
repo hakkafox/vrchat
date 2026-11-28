@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三狐 白花</title>
+<meta name="description" content="三狐 白花(さんこ はっか)のVRChatプロフィール">
+<meta name="theme-color" content="#080B26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen&display=swap">
+<style>
+:root{--accent:#F6B26B;--navy:#080B26;--ink:#1D1F4A;--paper:#FBF7EF;--cream:#F4EFE6}
+*{box-sizing:border-box}
+body{margin:0;background:#04040C}
+a{color:var(--cream)}
+a:hover{color:#fff}
+img{display:block}
+
+@keyframes drift{from{transform:scale(1.03)}to{transform:scale(1.09) translate(-1%,-.8%)}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}12%{opacity:.95}70%{opacity:.6}100%{transform:translate(40px,-520px);opacity:0}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:.96}50%{opacity:.9}53%{opacity:.98}}
+@keyframes crawl{from{background-position:0 0,0 0}to{background-position:0 3px,0 0}}
+@keyframes roll{from{transform:translateY(-220px)}to{transform:translateY(120vh)}}
+
+/* 画面全体(ブラウン管の中) */
+.screen{position:relative;min-height:100vh;display:flex;flex-direction:column;background:var(--navy);color:var(--cream);font-family:'DotGothic16',monospace;font-size:15px;overflow:hidden;overflow:clip;border-radius:30px;filter:url(#tear) saturate(1.1) contrast(1.04)}
+.wall{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;animation:drift 26s ease-in-out infinite alternate}
+.scrim{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(8,11,38,.25) 0%,rgba(8,11,38,0) 30%,rgba(8,11,38,0) 60%,rgba(8,11,38,.6) 100%)}
+.mote{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFE7C4;box-shadow:0 0 14px 5px rgba(255,186,112,.55);opacity:0;animation:rise 15s linear infinite;pointer-events:none}
+
+/* ブラウン管の効果(いちばん手前) */
+.crt{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.crt-lines{background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0px,rgba(0,0,0,.13) 1px,rgba(0,0,0,0) 1px,rgba(0,0,0,0) 3px),repeating-linear-gradient(90deg,rgba(255,0,0,.03) 0px,rgba(255,0,0,.03) 1px,rgba(0,255,0,.026) 1px,rgba(0,255,0,.026) 2px,rgba(0,0,255,.034) 2px,rgba(0,0,255,.034) 3px);animation:flick 5s steps(40) infinite,crawl 1.2s steps(3) infinite}
+.crt-roll{height:220px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.045),rgba(255,255,255,0));animation:roll 8s linear infinite}
+.crt-glass{border-radius:30px;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 60%,rgba(4,4,24,.3) 88%,rgba(2,2,14,.6) 100%),linear-gradient(155deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 26%);box-shadow:inset 0 0 90px rgba(0,0,0,.5),inset 0 0 8px rgba(255,200,150,.3)}
+
+/* デスクトップ */
+.desk{position:relative;flex:1;width:100%;padding:40px clamp(16px,3vw,44px);display:flex;flex-wrap:wrap;align-items:flex-start;gap:28px}
+.col{flex:0 1 320px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.col-l{order:1}
+.links{order:2;flex:1 1 240px;min-width:0;align-self:flex-end;display:flex;justify-content:center;flex-wrap:wrap;gap:18px}
+.col-r{order:3}
+
+/* ウィンドウ */
+.win{background:var(--paper);border:2px solid var(--ink);border-radius:9px 9px 0 0;box-shadow:7px 7px 0 rgba(8,11,38,.86);color:var(--ink);animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
+.bar{height:34px;padding:0 8px 0 12px;border-bottom:2px solid var(--ink);border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(180deg,#FBD9AE 0%,var(--accent) 46%,#E9A35C 100%);font-family:'Silkscreen',monospace;font-size:13px}
+.cls{position:relative;width:18px;height:18px;flex:none;padding:0;border:2px solid var(--ink);border-radius:3px;background:#F7C1D0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cls::after{content:"";position:absolute;inset:-13px}
+.cls:hover{background:#F29AB4}
+.win[hidden]{display:none}
+.tb.off{opacity:.45}
+.body{padding:14px;display:flex;flex-direction:column;gap:12px}
+.latin{font-family:'Silkscreen',monospace;font-size:13px}
+
+.prof-img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:54% 72%;border:2px solid var(--ink)}
+.prof-text{display:flex;flex-direction:column;gap:12px;min-width:0}
+.prof-text h1{margin:0;font-weight:400;font-size:34px;line-height:1.15}
+.kana{font-size:14px;letter-spacing:.12em;margin-top:4px}
+.vrc{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.status{display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;flex:none;background:#2F9E6B;border:2px solid var(--ink)}
+
+.hitokoto{margin:0;padding-top:12px;border-top:2px dotted rgba(29,31,74,.35);line-height:1.8}
+.about{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px;line-height:1.85}
+.about p{margin:0}
+.caret{animation:blink 1.1s steps(1) infinite}
+
+.view{width:100%;aspect-ratio:16/10;object-fit:cover;border:2px solid var(--ink);background:var(--navy)}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.thumb{padding:0;min-height:44px;cursor:pointer;background:none;border:2px solid var(--ink);transition:transform .15s}
+.thumb:hover{transform:translateY(-3px)}
+.thumb[aria-pressed="true"]{border:3px solid #C7458A}
+.thumb img{width:100%;aspect-ratio:1/1;object-fit:cover}
+
+/* リンクのアイコン */
+.lnk{width:92px;min-height:44px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:4px;text-decoration:none;font-size:14px;text-align:center;text-shadow:1px 1px 2px rgba(0,0,0,.85);transition:background .15s}
+.lnk:hover{background:rgba(120,160,255,.38)}
+.tile{width:50px;height:50px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -6px 10px rgba(0,0,0,.14),0 1px 2px rgba(0,0,0,.3)}
+.t-vrc{background:linear-gradient(160deg,#6FA8FF,#2B5FDB)}
+.t-x{background:linear-gradient(160deg,#6A6A7C,#1E1E30)}
+
+/* タスクバー */
+.tbar{position:relative;min-height:46px;padding:0 0 0 clamp(10px,2vw,28px);background:linear-gradient(180deg,#FBD9AE 0%,#F6B26B 12%,#EFA65C 60%,#D98E45 100%);border-top:1px solid #FDE6C8;box-shadow:0 -2px 0 var(--ink);color:var(--ink);display:flex;align-items:stretch;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:'Silkscreen',monospace;font-size:13px}
+.tbar div{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 0}
+.clk{display:inline-flex;align-items:center;gap:8px;padding:0 clamp(14px,2vw,26px);background:linear-gradient(180deg,#FFEBD0 0%,#F9C98F 12%,#F4BB7B 60%,#E5A45F 100%);box-shadow:inset 1px 0 0 rgba(120,70,20,.6),inset 2px 0 0 rgba(255,255,255,.45)}
+.tb{min-height:36px;padding:0 16px;display:flex;align-items:center;border-radius:4px;background:linear-gradient(180deg,#FFEBD0 0%,#FBCD97 45%,#F5BB7C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 1px rgba(120,70,20,.55),0 1px 2px rgba(0,0,0,.3);color:var(--ink);text-decoration:none;transition:filter .15s}
+.tb:hover{filter:brightness(1.07);color:var(--ink)}
+
+/* 写真を大きく見るビューア */
+.view-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.viewer{position:absolute;left:0;top:0;width:100%;height:100vh;z-index:18;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,4,12,.74)}
+.viewer[hidden]{display:none}
+.viewer-win{max-width:min(100%,1180px)}
+.viewer-body{padding:14px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.viewer-body img{max-width:100%;max-height:calc(var(--vh,100vh) - 200px);border:2px solid var(--ink);background:var(--navy)}
+.viewer-cap{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.viewer-text{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 16px;font-size:17px;text-align:center}
+.nav-btn{width:44px;height:44px;flex:none;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:background .15s,transform .1s,box-shadow .1s}
+.nav-btn:hover{background:var(--accent)}
+.nav-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+
+/* ウィンドウのドラッグ(パソコンのみ) */
+.win{position:relative}
+@media (min-width:761px) and (pointer:fine){
+  .bar{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+  .win.drag .bar{cursor:grabbing}
+  .win.drag{box-shadow:11px 11px 0 rgba(8,11,38,.86)}
+}
+
+/* スマホの縦長レイアウト */
+@media (max-width:760px){
+  .screen{border-radius:18px;filter:none}
+  .wall{height:660px;object-position:61% 50%}
+  .scrim{height:662px;background:linear-gradient(180deg,rgba(8,11,38,.2) 0%,rgba(8,11,38,0) 35%,rgba(8,11,38,.35) 70%,var(--navy) 100%)}
+  .mote{display:none}
+  .desk{flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding:16px 16px 76px;gap:22px}
+  .links{order:0;align-self:stretch;flex:none;margin-top:400px;gap:6px}
+  .col{flex:none;gap:22px}
+  .col-l{order:1}
+  .col-r{order:2}
+  .prof-body{flex-direction:row;align-items:center;gap:14px}
+  .prof-img{width:116px;flex:none}
+  .prof-text{flex:1;gap:8px}
+  .crt-glass{border-radius:18px;box-shadow:inset 0 0 50px rgba(0,0,0,.45),inset 0 0 6px rgba(255,200,150,.3)}
+  .tbar{position:fixed;left:0;right:0;bottom:0;z-index:15}
+  .tb{min-height:44px}
+  .viewer{padding:12px}
+}
+
+</style>
+</head>
+<body>
+<div class="screen">
+  <img class="wall" src="images/sunset.jpg" alt="夕焼けの海を背にした、きつねのお面をつけたアバター">
+  <div class="scrim" aria-hidden="true"></div>
+  <span class="mote" style="left:12%;bottom:16%;animation-delay:0s"></span>
+  <span class="mote" style="left:27%;bottom:8%;animation-delay:5s"></span>
+  <span class="mote" style="left:41%;bottom:20%;animation-delay:10s"></span>
+  <span class="mote" style="left:55%;bottom:6%;animation-delay:2.5s"></span>
+  <span class="mote" style="left:68%;bottom:14%;animation-delay:8s"></span>
+  <svg aria-hidden="true" width="0" height="0" style="position: absolute; width: 0; height: 0"><filter id="tear" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feOffset in="SourceGraphic" dx="0.006" dy="0" x="0" y="-0.1" width="1" height="0.034" result="band"><animate attributeName="y" values="-0.1;-0.1;1.05" keyTimes="0;0.82;1" dur="22s" repeatCount="indefinite"></animate></feOffset><feOffset in="SourceGraphic" dx="-0.003" dy="0" x="0" y="-0.1" width="1" height="0.01" result="thin"><animate attributeName="y" values="-0.14;-0.14;1.01" keyTimes="0;0.82;1" dur="22s" repeatCount="indefinite"></animate></feOffset><feMerge><feMergeNode in="SourceGraphic"></feMergeNode><feMergeNode in="band"></feMergeNode><feMergeNode in="thin"></feMergeNode></feMerge></filter></svg>
+  <div class="crt crt-lines" aria-hidden="true"></div>
+  <div class="crt crt-roll" aria-hidden="true"></div>
+  <div class="crt crt-glass" aria-hidden="true"></div>
+
+  <main class="desk">
+
+    <!-- リンク: href を自分のURLに書き換える -->
+    <div class="links">
+      <a class="lnk" href="https://vrchat.com/home/user/usr_8d957d3d-500d-4587-9b5b-8d40679b53ea" target="_blank" rel="noopener">
+        <span class="tile t-vrc"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="10" rx="4"/><path d="M9.5 17l2.5-3 2.5 3"/></svg></span>
+        <span>VRChat</span>
+      </a>
+      <a class="lnk" href="https://x.com/hakkafox" target="_blank" rel="noopener">
+        <span class="tile t-x"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span>
+        <span>X</span>
+      </a>
+    </div>
+
+    <div class="col col-l">
+      <section class="win" id="profile">
+        <div class="bar"><span>profile</span><button class="cls" type="button" aria-label="ウィンドウを閉じる"><svg width="8" height="8" viewBox="0 0 8 8" stroke="#1D1F4A" stroke-width="2"><path d="M1 1l6 6M7 1l-6 6"/></svg></button></div>
+        <div class="body prof-body">
+          <img class="prof-img" src="images/neon.jpg" alt="ネオンの路地で自撮りするアバター">
+          <div class="prof-text">
+            <div>
+              <h1>三狐 白花</h1>
+              <div class="kana">さんこ はっか</div>
+            </div>
+            <div class="vrc"><span class="latin">VRChat</span><span>三狐 白花（Hakka）</span></div>
+            <div class="status"><span class="dot" aria-hidden="true"></span><span>21:00 ~ 01:00</span></div>
+            <p class="hitokoto">そんなもんじゃ<br>憧れは止められねぇんだ</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col col-r">
+      <section class="win" id="about" style="animation-delay:.12s">
+        <div class="bar"><span>about.txt</span><button class="cls" type="button" aria-label="ウィンドウを閉じる"><svg width="8" height="8" viewBox="0 0 8 8" stroke="#1D1F4A" stroke-width="2"><path d="M1 1l6 6M7 1l-6 6"/></svg></button></div>
+        <div class="about">
+          <p>まったりお話しするのが好きなきつねです。人が多い場所は少し苦手なので、少人数でのんびりしていることが多いです。見かけたら気軽に話しかけてね。</p>
+          <p>すきなもの: エモいワールド、あなたの好きなものの話を聞くこと</p>
+          <p>フレンド申請: お話ししてからだと嬉しいです<span class="caret" aria-hidden="true">_</span></p>
+        </div>
+      </section>
+
+      <section class="win" id="photos" style="animation-delay:.24s">
+        <div class="bar"><span>photos</span><button class="cls" type="button" aria-label="ウィンドウを閉じる"><svg width="8" height="8" viewBox="0 0 8 8" stroke="#1D1F4A" stroke-width="2"><path d="M1 1l6 6M7 1l-6 6"/></svg></button></div>
+        <div class="body">
+          <button class="view-btn" type="button" id="view-btn" aria-label="写真を大きく見る"><img class="view" id="view" src="images/hanabi.jpg" alt="花火と提灯のお城を背にしたアバター" style="object-position:50% 50%"></button>
+          <div class="cap"><span id="cap-title">花火の夜</span><span class="latin" id="cap-date">2026.11.23</span></div>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- 写真を大きく見るビューア -->
+  <div class="viewer" id="viewer" hidden>
+    <section class="win viewer-win" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+      <div class="bar"><span id="viewer-title">photos</span><button class="cls" type="button" id="viewer-close" aria-label="閉じる"><svg width="8" height="8" viewBox="0 0 8 8" stroke="#1D1F4A" stroke-width="2"><path d="M1 1l6 6M7 1l-6 6"/></svg></button></div>
+      <div class="viewer-body">
+        <img id="viewer-img" alt="">
+        <div class="viewer-cap">
+          <button class="nav-btn" type="button" id="viewer-prev" aria-label="前の写真"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M10 1.500v11L2.500 7z"/></svg></button>
+          <span class="viewer-text"><span id="viewer-name"></span><span class="latin" id="viewer-date"></span></span>
+          <button class="nav-btn" type="button" id="viewer-next" aria-label="次の写真"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M4 1.500v11L11.500 7z"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="tbar" aria-label="タスクバー">
+    <div>
+      <a class="tb" href="#profile">profile</a>
+      <a class="tb" href="#about">about</a>
+      <a class="tb" href="#photos">photos</a>
+    </div>
+    <span class="clk"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><circle cx="8" cy="8" r="6.2"></circle><path d="M8 4.500V8l2.500 1.500"></path></svg><span id="clock"></span></span>
+  </nav>
+</div>
+
+<script>
+// 写真の一覧。足すときはここに1行加え、画像を images フォルダに置く。
+const PHOTOS = [
+  { src: 'images/hanabi.jpg',  title: '花火の夜',   date: '2026.11.23', pos: '50% 50%', alt: '花火と提灯のお城を背にしたアバター' },
+  { src: 'images/bamboo.jpg',  title: '藤とほたる', date: '2026.11.25', pos: '50% 45%', alt: '青い藤棚とほたるの光の中のアバター' },
+  { src: 'images/torii2.jpg',  title: '滝と鳥居',   date: '2026.09.21', pos: '50% 50%', alt: '紫の桜と滝のそばの鳥居でピースするアバター' },
+  { src: 'images/matsuri.jpg', title: '夏まつり',   date: '2026.08.08', pos: '30% 45%', alt: '提灯の灯る夏まつりでピースするアバター' },
+  { src: 'images/sakura2.jpg', title: '桜の街',     date: '2026.11.22', pos: '50% 50%', alt: '桜に囲まれた街で微笑むアバター' }
+];
+
+const view = document.getElementById('view');
+const capTitle = document.getElementById('cap-title');
+const capDate = document.getElementById('cap-date');
+const thumbs = document.getElementById('thumbs');
+
+let current = 0;
+
+function show(i) {
+  current = i;
+  const p = PHOTOS[i];
+  view.src = p.src;
+  view.alt = p.alt;
+  view.style.objectPosition = p.pos;
+  capTitle.textContent = p.title;
+  capDate.textContent = p.date;
+  [...thumbs.children].forEach((b, n) => b.setAttribute('aria-pressed', n === i ? 'true' : 'false'));
+}
+
+PHOTOS.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'thumb';
+  b.setAttribute('aria-label', p.title);
+  const img = document.createElement('img');
+  img.src = p.src;
+  img.alt = '';
+  img.loading = 'lazy';
+  img.style.objectPosition = p.pos;
+  b.appendChild(img);
+  b.addEventListener('click', () => show(i));
+  thumbs.appendChild(b);
+});
+show(0);
+
+// ウィンドウをタイトルバーでつかんで動かす(パソコンのみ)
+const desktop = matchMedia('(min-width:761px) and (pointer:fine)');
+const screenEl = document.querySelector('.screen');
+const wins = [...document.querySelectorAll('.desk .win')];
+const pos = new Map(wins.map(w => [w, { x: 0, y: 0 }]));
+let order = wins.slice();
+
+function front(w) {
+  order = order.filter(o => o !== w).concat(w);
+  order.forEach((o, i) => { o.style.zIndex = i + 1; });
+}
+
+wins.forEach(w => {
+  const bar = w.querySelector('.bar');
+  let start = null;
+  bar.addEventListener('pointerdown', e => {
+    if (!desktop.matches || e.button !== 0) return;
+    const p = pos.get(w);
+    const r = w.getBoundingClientRect();
+    const s = screenEl.getBoundingClientRect();
+    start = {
+      px: e.clientX, py: e.clientY, x: p.x, y: p.y,
+      minX: p.x + (s.left - r.left), maxX: p.x + (s.right - r.right),
+      minY: p.y + (s.top - r.top), maxY: p.y + (s.bottom - r.bottom)
+    };
+    front(w);
+    w.classList.add('drag');
+    try { bar.setPointerCapture(e.pointerId); } catch (_) {}
+    e.preventDefault();
+  });
+  bar.addEventListener('pointermove', e => {
+    if (!start) return;
+    const p = pos.get(w);
+    p.x = Math.min(start.maxX, Math.max(start.minX, start.x + e.clientX - start.px));
+    p.y = Math.min(start.maxY, Math.max(start.minY, start.y + e.clientY - start.py));
+    w.style.translate = p.x + 'px ' + p.y + 'px';
+  });
+  const end = () => { start = null; w.classList.remove('drag'); };
+  bar.addEventListener('pointerup', end);
+  bar.addEventListener('pointercancel', end);
+});
+
+// ×で閉じる。タスクバーの名前を押すと開き直す
+const tabs = [...document.querySelectorAll('.tb')];
+wins.forEach(w => {
+  const btn = w.querySelector('.cls');
+  const tab = tabs.find(t => t.getAttribute('href') === '#' + w.id);
+  btn.addEventListener('pointerdown', e => e.stopPropagation());
+  btn.addEventListener('click', () => {
+    w.hidden = true;
+    if (tab) tab.classList.add('off');
+  });
+  if (tab) tab.addEventListener('click', e => {
+    // 既定のページ内ジャンプは画面の中身ごとずらしてしまうので止める
+    e.preventDefault();
+    w.hidden = false;
+    tab.classList.remove('off');
+    front(w);
+    // 縦に並ぶスマホ幅のときだけ、そのウィンドウまでスクロールする
+    if (!desktop.matches) w.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// スマホ幅に変わったら元の位置に戻す
+desktop.addEventListener('change', e => {
+  if (e.matches) return;
+  wins.forEach(w => { w.style.translate = ''; pos.set(w, { x: 0, y: 0 }); });
+});
+
+// 大きい写真を押すと、ビューアのウィンドウで大きく見られる
+const viewer = document.getElementById('viewer');
+const vImg = document.getElementById('viewer-img');
+const vTitle = document.getElementById('viewer-title');
+const vName = document.getElementById('viewer-name');
+const vDate = document.getElementById('viewer-date');
+const vClose = document.getElementById('viewer-close');
+const vBtns = [vClose, document.getElementById('viewer-prev'), document.getElementById('viewer-next')];
+let lastFocus = null;
+
+function fitViewer() {
+  viewer.style.top = window.scrollY + 'px';
+  viewer.style.height = window.innerHeight + 'px';
+  viewer.style.setProperty('--vh', window.innerHeight + 'px');
+}
+function renderViewer() {
+  const p = PHOTOS[current];
+  vImg.src = p.src;
+  vImg.alt = p.alt;
+  vName.textContent = p.title;
+  vDate.textContent = p.date;
+  vTitle.textContent = 'photos - ' + p.title;
+}
+function openViewer() {
+  lastFocus = document.activeElement;
+  fitViewer();
+  renderViewer();
+  viewer.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  vClose.focus();
+}
+function closeViewer() {
+  viewer.hidden = true;
+  document.documentElement.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
+}
+function step(d) {
+  show((current + d + PHOTOS.length) % PHOTOS.length);
+  renderViewer();
+}
+
+document.getElementById('view-btn').addEventListener('click', openViewer);
+vClose.addEventListener('click', closeViewer);
+vBtns[1].addEventListener('click', () => step(-1));
+vBtns[2].addEventListener('click', () => step(1));
+viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
+window.addEventListener('resize', () => { if (!viewer.hidden) fitViewer(); });
+document.addEventListener('keydown', e => {
+  if (viewer.hidden) return;
+  if (e.key === 'Escape') closeViewer();
+  else if (e.key === 'ArrowLeft') step(-1);
+  else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'Tab') {
+    // フォーカスをビューアの中のボタンだけで回す
+    const i = vBtns.indexOf(document.activeElement);
+    vBtns[(i + (e.shiftKey ? vBtns.length - 1 : 1)) % vBtns.length].focus();
+    e.preventDefault();
+  }
+});
+
+const clock = document.getElementById('clock');
+function tick() {
+  const d = new Date();
+  clock.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+tick();
+setInterval(tick, 20000);
+</script>
+</body>
+</html>
